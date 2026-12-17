@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elie Attias</title>
+<meta name="description" content="Elie Attias builds software in New York. Deployment Strategist at Palantir, previously co-founder and CEO of Anemone. Harvard, École Polytechnique.">
+<meta property="og:title" content="Elie Attias">
+<meta property="og:description" content="Deployment Strategist at Palantir in New York. Builder of small AI products.">
+<meta property="og:image" content="https://elieattias1.github.io/images/profile.png">
+<link rel="icon" href="images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2F4F7;
+    --ink: #172033;
+    --muted: #5A6377;
+    --rule: #D3D9E2;
+    --cobalt: #2747C9;
+    --cobalt-soft: #E3E8FA;
+    --measure: 64ch;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    font-feature-settings: "tnum" 0;
+  }
+  a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 32px 96px;
+    display: grid;
+    grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+    gap: 72px;
+  }
+
+  /* Left column: identity */
+  .id { position: sticky; top: 48px; align-self: start; }
+  .id canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .id h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .who { display: flex; gap: 16px; align-items: center; margin: 28px 0 20px; }
+  .who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; filter: grayscale(0.15); }
+  .who p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+  .who strong { display: block; color: var(--ink); font-weight: 700; font-size: 16px; }
+  .intro { margin: 0 0 24px; font-size: 18px; line-height: 1.6; }
+  .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+
+  /* Right column: record */
+  main section { padding: 0 0 56px; }
+  main h2 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row:last-child { border-bottom: 0; }
+  .row h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
+  .row h3 a { color: var(--ink); text-decoration-color: var(--rule); }
+  .row h3 a:hover { color: var(--cobalt); text-decoration-color: var(--cobalt); }
+  .row .when { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .row .role { color: var(--muted); font-weight: 400; }
+  .row p { grid-column: 1 / -1; margin: 2px 0 0; max-width: var(--measure); color: var(--ink); }
+  .row .extra { grid-column: 1 / -1; margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+  .row .extra a { margin-right: 14px; }
+
+  .paper-title { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 0 0 8px; max-width: var(--measure); }
+
+  /* Contact form */
+  form { display: grid; gap: 14px; max-width: 560px; margin-top: 8px; }
+  label { display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
+  input, textarea {
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 10px 12px;
+  }
+  input:focus, textarea:focus { border-color: var(--cobalt); outline: 2px solid var(--cobalt-soft); }
+  textarea { min-height: 128px; resize: vertical; }
+  .hp { position: absolute; left: -9999px; }
+  button {
+    justify-self: start;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--cobalt);
+    border: 0;
+    border-radius: 4px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  button:hover { background: #1E39A6; }
+  button[disabled] { opacity: 0.6; cursor: default; }
+  .status { margin: 0; font-size: 15px; min-height: 1.5em; }
+  .status.error { color: #A3262A; }
+
+  footer { grid-column: 1 / -1; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 20px; }
+
+  @media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; gap: 48px; padding: 32px 20px 64px; }
+    .id { position: static; }
+    .id canvas { max-width: 420px; }
+  }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: 1fr; }
+    .row .when { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside class="id">
+    <h1>Elie Attias</h1>
+    <canvas id="name" width="400" height="200" role="img" aria-label="Elie Attias"></canvas>
+
+    <div class="who">
+      <img src="images/profile.png" alt="Portrait of Elie Attias" width="64" height="64">
+      <p><strong>Elie Attias</strong>Deployment Strategist at Palantir<br>New York City</p>
+    </div>
+
+    <p class="intro">I build software in New York. At Palantir I deploy our platform for large companies and work directly with their leadership. Before that I studied computational science at Harvard and mathematics and physics at École Polytechnique, and ran Anemone, a startup I co-founded at 19. On the side I build small AI products, play chess and make music.</p>
+
+    <ul class="links">
+      <li><a href="mailto:elieattias@g.harvard.edu">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/elie-attias-627ba81b2">LinkedIn</a></li>
+      <li><a href="https://github.com/elieattias1">GitHub</a></li>
+      <li><a href="https://soundcloud.com/user-731668382-859088378">SoundCloud</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+      <div class="row">
+        <h3>Palantir <span class="role">Deployment Strategist</span></h3>
+        <span class="when">Sep 2024 – today</span>
+        <p>I build and deploy Palantir software for large enterprises, working directly with their leadership. My work has covered land banking for homebuilding, from finding land to final takedowns, demand forecasting, inventory and pricing for retail, and supply chain and finance. I currently lead a 10-person team.</p>
+      </div>
+      <div class="row">
+        <h3>Anemone <span class="role">CEO &amp; Co-founder</span></h3>
+        <span class="when">2019 – 2023</span>
+        <p>A professional network for art students, built with 30+ partner schools in Paris. Incubated at Harvard Innovation Labs.</p>
+      </div>
+    </section>
+
+    <section id="built" aria-labelledby="built-h">
+      <h2 id="built-h">Things I've built</h2>
+      <div id="projects">
+        <div class="row">
+          <h3><a href="https://youtu.be/Ux7eeYFbf8I">ReelAI</a></h3>
+          <span class="when">2026</span>
+          <p>AI film pre-production platform. Upload a script and get a scene breakdown, a projected cast and crew list, and a first-pass budget with cited sources.</p>
+        </div>
+        <div class="row">
+          <h3><a href="https://parlons-orcin.vercel.app/">Parlons</a></h3>
+          <span class="when">2026</span>
+          <p>Voice-first AI French coach for practicing real-life conversations, with live corrections and a review after each session.</p>
+        </div>
+        <div class="row">
+          <h3><a href="https://youtu.be/xVaN4mAKBDs">Scoop AI</a></h3>
+          <span class="when">2026</span>
+          <p>AI workspace for journalists that connects to their sources, drafts articles and monitors news.</p>
+        </div>
+        <div class="row">
+          <h3><a href="https://youtu.be/bF3UwwvhPHY">Adorable</a></h3>
+          <span class="when">2026</span>
+          <p>AI tool that builds websites for small French businesses from plain-language instructions.</p>
+        </div>
+        <div class="row">
+          <h3><a href="https://ear-training-indol.vercel.app/signup-login">Ear training</a></h3>
+          <span class="when">2025</span>
+          <p>Web app that trains musicians' ears with interactive pitch and chord recognition exercises.</p>
+        </div>
+        <div class="row">
+          <h3><a href="https://www.youtube.com/watch?v=P3YZqTRIS44">Metropolis</a></h3>
+          <span class="when">2024</span>
+          <p>App that tells you the history behind Paris metro stations.</p>
+        </div>
+        <div class="row">
+          <h3><a href="https://www.youtube.com/watch?v=GHTiRQF1e-s">Reflective DJing</a></h3>
+          <span class="when">2024</span>
+          <p>Uses machine-learning visual recognition to apply music effects without physical DJ decks.</p>
+        </div>
+        <div class="row">
+          <h3><a href="https://elie484.wixsite.com/website-3/en">Anemone</a></h3>
+          <span class="when">2019 – 2023</span>
+          <p>Mobile app for art students to post their work, network and find jobs. 1,000+ student users, 30+ partner schools, €30k Bpifrance grant.</p>
+          <div class="extra"><a href="https://www.youtube.com/watch?v=82p4eZBIpV8">Alumni portal demo</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <div class="row">
+        <div>
+          <p class="paper-title">Pixel-Based Similarities as an Alternative to Neural Data for Improving Convolutional Neural Network Adversarial Robustness</p>
+        </div>
+        <span class="when">2023 – 2024</span>
+        <p>Master's thesis at Harvard's Pehlevan Lab, with Cengiz Pehlevan and Dina Obeid. A neuroscience-inspired defense that makes image classifiers more robust to adversarial attacks.</p>
+        <div class="extra">
+          <a href="https://2024.ccneuro.org/poster/?id=513">CCN 2024 poster</a>
+          <a href="https://arxiv.org/abs/2410.03952">Asilomar 2025 paper (arXiv)</a>
+        </div>
+      </div>
+      <div class="row">
+        <h3>INRIA <span class="role">Research Assistant, M3DISIM team</span></h3>
+        <span class="when">Summer 2021</span>
+        <p>Modeled lung deformation with finite element methods on CT scans of patients with idiopathic pulmonary fibrosis and COVID-19.</p>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <h2 id="education-h">Education</h2>
+      <div class="row">
+        <h3>Harvard University <span class="role">MEng, Computational Science and Engineering</span></h3>
+        <span class="when">2022 – 2024</span>
+      </div>
+      <div class="row">
+        <h3>University of Oxford <span class="role">Visiting student, Engineering</span></h3>
+        <span class="when">Fall 2021</span>
+      </div>
+      <div class="row">
+        <h3>École Polytechnique <span class="role">BSc, Mathematics and Physics, minor in Biology</span></h3>
+        <span class="when">2019 – 2022</span>
+      </div>
+    </section>
+
+    <section id="awards" aria-labelledby="awards-h">
+      <h2 id="awards-h">Awards</h2>
+      <div class="row">
+        <h3>Arthur Sachs Fellowship</h3>
+        <span class="when">Harvard</span>
+        <p>Fellowship for French students admitted to graduate study at Harvard, awarded to 6–8 students a year through the Fulbright Franco-American Commission.</p>
+      </div>
+      <div class="row">
+        <h3>Harvard President's Innovation Challenge, semifinalist</h3>
+        <span class="when">2023</span>
+        <p>With Anemone, one of 134 semifinalists from more than 600 teams.</p>
+        <div class="extra"><a href="https://www.youtube.com/watch?v=zFGZFLMUoeI">Pitch video</a></div>
+      </div>
+      <div class="row">
+        <h3>Outstanding student award, École Polytechnique</h3>
+        <span class="when">2020 – 2022</span>
+      </div>
+      <div class="row">
+        <h3>Student representative, École Polytechnique Board of Directors</h3>
+        <span class="when">2021</span>
+        <p>Elected to represent the Bachelor of Science program.</p>
+      </div>
+    </section>
+
+    <section id="teaching" aria-labelledby="teaching-h">
+      <h2 id="teaching-h">Teaching</h2>
+      <div class="row">
+        <h3>Rise of the Machines? Understanding and Using Generative AI <span class="role">Harvard, Gen Ed 1188</span></h3>
+        <span class="when">Spring 2024</span>
+      </div>
+      <div class="row">
+        <h3>Computing with Python for Scientists and Engineers <span class="role">Harvard, APMTH 10</span></h3>
+        <span class="when">Fall 2023</span>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p style="margin:0 0 8px; max-width: var(--measure);">Write to me at <a href="mailto:elieattias@g.harvard.edu">elieattias@g.harvard.edu</a>, find me on <a href="https://www.linkedin.com/in/elie-attias-627ba81b2">LinkedIn</a>, or leave a message here.</p>
+      <form id="contact-form" novalidate>
+        <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label>Message<textarea name="message" required maxlength="4000"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button type="submit">Send message</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2026 Elie Attias</footer>
+</div>
+
+<script>
+// Supabase: the "Things I've built" list and the contact form read and write here.
+// The publishable key is safe in the browser; row-level security limits it to
+// reading published projects and inserting contact messages.
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";
+const sb = (path, init = {}) => fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+  ...init,
+  headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", ...(init.headers || {}) }
+});
+
+// Projects: replace the built-in list with the one in Supabase, if it loads.
+(async () => {
+  if (!SUPABASE_URL) return;
+  try {
+    const res = await sb("projects?select=name,url,description,year_label,demo_label,demo_url&published=eq.true&order=sort_order.asc");
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!rows.length) return;
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safeUrl = u => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
+    document.getElementById("projects").innerHTML = rows.map(p => `
+      <div class="row">
+        <h3><a href="${safeUrl(p.url)}">${esc(p.name)}</a></h3>
+        <span class="when">${esc(p.year_label)}</span>
+        <p>${esc(p.description)}</p>
+        ${p.demo_url ? `<div class="extra"><a href="${safeUrl(p.demo_url)}">${esc(p.demo_label || "Demo")}</a></div>` : ""}
+      </div>`).join("");
+  } catch (e) { /* keep the built-in list */ }
+})();
+
+// Contact form
+const form = document.getElementById("contact-form");
+const status = document.getElementById("form-status");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  status.className = "status";
+  if (data.website) { status.textContent = "Message sent. Thank you."; form.reset(); return; }
+  if (!data.name.trim() || !data.message.trim() || !/^\S+@\S+\.\S+$/.test(data.email)) {
+    status.className = "status error";
+    status.textContent = "Add your name, a valid email and a message, then send again.";
+    return;
+  }
+  if (!SUPABASE_URL) {
+    status.className = "status error";
+    status.textContent = "The form isn't connected yet. Email me at elieattias@g.harvard.edu instead.";
+    return;
+  }
+  const btn = form.querySelector("button");
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const res = await sb("contact_messages", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ name: data.name.trim(), email: data.email.trim(), message: data.message.trim() })
+    });
+    if (!res.ok) throw new Error(res.status);
+    status.textContent = "Message sent. Thank you.";
+    form.reset();
+  } catch (err) {
+    status.className = "status error";
+    status.textContent = "Your message didn't go through. Email me at elieattias@g.harvard.edu instead.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Send message";
+  }
+});
+
+// Name, drawn as a pixel grid that resolves out of noise once on load.
+(async () => {
+  const canvas = document.getElementById("name");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height, CELL = 5;
+  const cols = Math.floor(W / CELL), rows = Math.floor(H / CELL);
+  try { await document.fonts.load('800 96px "Schibsted Grotesk"'); } catch (e) {}
+
+  const off = document.createElement("canvas");
+  off.width = cols; off.height = rows;
+  const o = off.getContext("2d");
+  o.fillStyle = "#000";
+  o.textBaseline = "alphabetic";
+  o.font = `800 ${Math.round(rows * 0.5)}px "Schibsted Grotesk", system-ui, sans-serif`;
+  o.fillText("Elie", 0, Math.round(rows * 0.44));
+  o.fillText("Attias", 0, Math.round(rows * 0.93));
+  const px = o.getImageData(0, 0, cols, rows).data;
+  const target = new Float32Array(cols * rows);
+  for (let i = 0; i < target.length; i++) target[i] = px[i * 4 + 3] / 255;
+  const noise = Float32Array.from(target, () => Math.random() * 0.55);
+  const delay = Float32Array.from(target, (_, i) => (i % cols) / cols * 0.5 + Math.random() * 0.25);
+
+  const draw = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#172033";
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const i = y * cols + x;
+      const k = Math.min(1, Math.max(0, (t - delay[i]) / 0.45));
+      const e = k * k * (3 - 2 * k);
+      const v = target[i] * e + noise[i] * (1 - e);
+      if (v < 0.04) continue;
+      const s = Math.max(1, Math.round((CELL - 1) * Math.min(1, v)));
+      const pad = (CELL - s) / 2;
+      ctx.globalAlpha = Math.min(1, 0.25 + v);
+      ctx.fillRect(x * CELL + pad, y * CELL + pad, s, s);
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(10); return; }
+  const start = performance.now();
+  const tick = (now) => {
+    const t = (now - start) / 1000;
+    draw(t);
+    if (t < 1.4) requestAnimationFrame(tick); else draw(10);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
