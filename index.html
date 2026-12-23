@@ -119,15 +119,7 @@
   .pill.clear:hover { background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,255,255,.45)); }
 
   /* Hero */
-  .hero { padding: 96px 0 40px; text-align: center; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 6px 16px 6px 8px; border-radius: 999px; font-size: 15px; font-weight: 500;
-    color: var(--ink); text-decoration: none; margin-bottom: 28px;
-  }
-  .badge .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
-    background: linear-gradient(180deg, #7BF0D0, #1FB98C); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
-  .badge .dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+  .hero { padding: 88px 0 48px; text-align: center; }
   .hero h1 {
     font-size: clamp(52px, 9vw, 112px); line-height: .95; letter-spacing: -0.045em; font-weight: 800;
     margin: 0 0 24px;
@@ -138,9 +130,19 @@
   .hero .lede b { color: var(--ink); font-weight: 600; }
   .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-  .creds { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 56px auto 0; padding: 0; list-style: none; max-width: 860px; }
-  .creds li { padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; letter-spacing: -0.005em; }
-  .creds li span { color: var(--muted); font-weight: 500; }
+
+  /* Experience and education at a glance */
+  .glance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 12px; margin-top: 8px; }
+  .glance .col { padding: 24px 28px; }
+  .glance .col + .col { border-left: 1px solid rgba(255,255,255,.7); box-shadow: -1px 0 0 rgba(16,25,53,.06); }
+  .colhead { font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--blue-deep); margin: 0 0 6px; line-height: 1.4; }
+  .entry { padding: 16px 0; border-bottom: 1px solid rgba(16,25,53,.08); }
+  .entry:last-child { border-bottom: 0; padding-bottom: 4px; }
+  .entry .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .entry b { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
+  .entry .when { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.6); }
+  .entry .role { color: var(--ink); font-weight: 500; font-size: 15.5px; margin-top: 2px; }
+  .entry p { margin: 6px 0 0; font-size: 15.5px; color: var(--muted); }
 
   /* Intro card */
   .intro { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 28px 32px; margin-top: 40px; }
@@ -170,6 +172,11 @@
   .me ins { text-decoration: none; font-weight: 700; color: #fff; background: rgba(95,227,192,.45); padding: 0 5px; border-radius: 6px; }
   .note { justify-self: end; max-width: 88%; font-size: 14px; color: var(--green); font-weight: 500; padding: 6px 12px; border-radius: 12px; background: rgba(95,227,192,.25); }
 
+  .shot { position: relative; padding-bottom: 44px; }
+  .shot img { width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: 0 24px 60px -20px rgba(36,52,140,.45); }
+  .float { position: absolute; left: -24px; bottom: 0; display: grid; gap: 8px; padding: 14px; border-radius: 22px; max-width: 330px; }
+  .float .msg { max-width: 100%; }
+
   /* Projects */
   .subhead { font-size: 15px; font-weight: 600; color: var(--muted); margin: 64px 0 18px 6px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -185,6 +192,10 @@
   .card .yr { font-size: 13px; font-weight: 600; color: var(--muted); padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.6); white-space: nowrap; }
   .card p { margin: 0 12px; font-size: 15.5px; color: var(--muted); }
   .card p b { color: var(--ink); font-weight: 600; }
+  .grid.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid.six > .card { grid-column: span 2; }
+  .grid.six > .card.half { grid-column: span 3; }
+  .grid.six > .card.wide { grid-column: 1 / -1; }
   .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px 24px; align-items: center; padding: 10px; }
   .card.wide .body { padding: 12px 20px 12px 4px; }
   .card.wide .meta { margin: 0 0 8px; }
@@ -226,9 +237,12 @@
   footer { text-align: center; padding: 56px 0 40px; font-size: 14px; color: var(--muted); }
 
   @media (max-width: 960px) {
-    .feature, .research, .record { grid-template-columns: 1fr; }
+    .feature, .research, .record, .glance { grid-template-columns: 1fr; }
+    .glance .col + .col { border-left: 0; box-shadow: none; border-top: 1px solid rgba(16,25,53,.08); }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .card.wide { grid-template-columns: 1fr; }
+    .grid.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.six > .card, .grid.six > .card.half { grid-column: span 1; }
     .card.wide .body { padding: 8px 12px 14px; }
     .intro { grid-template-columns: auto minmax(0, 1fr); }
     .intro .links { grid-column: 1 / -1; justify-content: flex-start; }
@@ -239,10 +253,14 @@
     .nav ul a { padding: 8px 10px; font-size: 14px; }
     .nav ul li:nth-child(2) { display: none; }
     .hero { padding-top: 64px; }
-    .grid { grid-template-columns: 1fr; }
+    .grid, .grid.six { grid-template-columns: 1fr; }
     .intro { grid-template-columns: 1fr; text-align: left; padding: 24px; }
     .feature, .research, .panel { padding: 24px; }
-    .chat { padding: 16px; }
+    .glance { padding: 4px; }
+    .glance .col { padding: 20px; }
+    .entry .top { flex-direction: column; gap: 4px; }
+    .float { left: 8px; right: 8px; max-width: none; position: relative; margin-top: -40px; }
+    .shot { padding-bottom: 0; }
     .blob { filter: blur(50px); }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -264,31 +282,56 @@
     <ul>
       <li><a href="#built">Built</a></li>
       <li><a href="#research">Research</a></li>
-      <li><a href="#experience">Experience</a></li>
+      <li><a href="#recognition">Awards</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
   <header class="hero" id="top">
-    <a class="badge glass" href="#parlons"><span class="dot" aria-hidden="true"></span>Now shipping: Parlons</a>
     <h1>Elie Attias</h1>
     <p class="lede"><b>I build software for large companies at Palantir</b>, and AI products of my own in New York.</p>
     <div class="ctas">
       <a class="pill solid" href="#built">See what I've built</a>
-      <a class="pill clear glass" href="mailto:elieattias@g.harvard.edu">Get in touch</a>
+      <a class="pill clear glass" href="mailto:elie@attias.eu">Get in touch</a>
     </div>
-    <ul class="creds" aria-label="Background">
-      <li class="glass">Palantir <span>Deployment Strategist</span></li>
-      <li class="glass">Anemone <span>Co-founder &amp; CEO</span></li>
-      <li class="glass">Harvard <span>MEng</span></li>
-      <li class="glass">École Polytechnique <span>BSc</span></li>
-      <li class="glass">Oxford <span>Visiting student</span></li>
-    </ul>
   </header>
+
+  <div class="glance glass" aria-label="Experience and education">
+    <div class="col">
+      <h2 class="colhead">Experience</h2>
+      <div class="entry">
+        <div class="top"><b>Palantir</b><span class="when">Sep 2024 – today</span></div>
+        <div class="role">Deployment Strategist, New York</div>
+        <p>I build and deploy Palantir software for large enterprises and work directly with their leadership: land banking for homebuilding, demand forecasting, retail inventory and pricing, supply chain and finance. I currently lead a 10-person team.</p>
+      </div>
+      <div class="entry">
+        <div class="top"><b>Anemone</b><span class="when">2019 – 2023</span></div>
+        <div class="role">CEO &amp; Co-founder, Paris</div>
+        <p>Founded at 19: a professional network for art students with 30+ partner schools, 1,000+ users and a €30k Bpifrance grant. Incubated at Harvard Innovation Labs.</p>
+      </div>
+    </div>
+    <div class="col">
+      <h2 class="colhead">Education</h2>
+      <div class="entry">
+        <div class="top"><b>Harvard University</b><span class="when">2022 – 2024</span></div>
+        <div class="role">MEng, Computational Science and Engineering</div>
+        <p>Arthur Sachs Fellow. Thesis on adversarial robustness at the Pehlevan Lab, published at CCN 2024 and Asilomar 2025.</p>
+      </div>
+      <div class="entry">
+        <div class="top"><b>University of Oxford</b><span class="when">Fall 2021</span></div>
+        <div class="role">Visiting student, Engineering</div>
+      </div>
+      <div class="entry">
+        <div class="top"><b>École Polytechnique</b><span class="when">2019 – 2022</span></div>
+        <div class="role">BSc, Mathematics and Physics, minor in Biology</div>
+        <p>Outstanding student award three years running; elected student representative on the Board of Directors.</p>
+      </div>
+    </div>
+  </div>
 
   <div class="intro glass">
     <img src="images/site/profile.jpg" alt="Portrait of Elie Attias" width="84" height="84">
-    <p>At Palantir I deploy our platform for large enterprises and work directly with their leadership. Before that I studied computational science at Harvard and mathematics and physics at École Polytechnique, and co-founded Anemone at 19. I also play chess and make music.</p>
+    <p>I grew up in Paris and now live in New York. Outside work I play chess, make music and build the products below, mostly on evenings and weekends.</p>
     <div class="links">
       <a class="pill clear glass" href="https://www.linkedin.com/in/elie-attias-627ba81b2">LinkedIn</a>
       <a class="pill clear glass" href="https://github.com/elieattias1">GitHub</a>
@@ -309,48 +352,44 @@
         <p>A voice-first AI French coach. Practice real-life conversations out loud, at a café, a doctor's office or a dinner party, get corrected as you speak, and finish each session with a review of what to work on.</p>
         <a class="pill solid" href="https://parlons-orcin.vercel.app/">Try Parlons</a>
       </div>
-      <div class="chat glass" aria-label="Example Parlons conversation">
-        <div class="msg coach"><small>Coach</small>Bonsoir&nbsp;! Vous êtes au restaurant. Qu'est-ce que vous avez fait aujourd'hui&nbsp;?</div>
-        <div class="msg me"><small>You</small>Je suis allé au marché et j'ai acheté beaucoup <del>des</del> <ins>de</ins> pommes.</div>
-        <div class="note">After <i>beaucoup</i>, use <i>de</i>, not <i>des</i>.</div>
-        <div class="msg coach"><small>Coach</small>Très bien&nbsp;! Et qu'est-ce que vous allez cuisiner avec&nbsp;?</div>
+      <div class="shot">
+        <img src="images/site/parlons.jpg" alt="The Parlons home page" width="1100" height="688">
+        <div class="float glass" aria-label="Example correction">
+          <div class="msg me"><small>You</small>J'ai acheté beaucoup <del>des</del> <ins>de</ins> pommes.</div>
+          <div class="note">After <i>beaucoup</i>, use <i>de</i>, not <i>des</i>.</div>
+        </div>
       </div>
     </article>
 
     <h3 class="subhead">Products</h3>
-    <div class="grid">
+    <div class="grid six">
       <a class="card glass" href="https://youtu.be/Ux7eeYFbf8I">
-        <div class="thumb"><img src="https://i.ytimg.com/vi/Ux7eeYFbf8I/hqdefault.jpg" alt=""></div>
+        <div class="thumb"><img src="images/site/reelai.jpg" alt=""></div>
         <div class="meta"><h3>ReelAI</h3><span class="yr">2026</span></div>
         <p>AI film pre-production platform. Upload a script and get a scene breakdown, a projected cast and crew list, and a first-pass budget with cited sources.</p>
       </a>
       <a class="card glass" href="https://youtu.be/xVaN4mAKBDs">
-        <div class="thumb"><img src="https://i.ytimg.com/vi/xVaN4mAKBDs/hqdefault.jpg" alt=""></div>
+        <div class="thumb"><img src="images/site/scoop-ai.jpg" alt=""></div>
         <div class="meta"><h3>Scoop AI</h3><span class="yr">2026</span></div>
         <p>AI workspace for journalists that connects to their sources, drafts articles and monitors news.</p>
       </a>
       <a class="card glass" href="https://youtu.be/bF3UwwvhPHY">
-        <div class="thumb"><img src="https://i.ytimg.com/vi/bF3UwwvhPHY/hqdefault.jpg" alt=""></div>
+        <div class="thumb"><img src="images/site/adorable.jpg" alt=""></div>
         <div class="meta"><h3>Adorable</h3><span class="yr">2026</span></div>
         <p>AI tool that builds websites for small French businesses from plain-language instructions.</p>
       </a>
-      <a class="card glass" href="https://ear-training-indol.vercel.app/signup-login">
-        <div class="thumb"><span class="type" aria-hidden="true">C – E – G</span></div>
+      <a class="card glass half" href="https://ear-training-indol.vercel.app/signup-login">
+        <div class="thumb"><img src="images/site/ear-training.jpg" alt=""></div>
         <div class="meta"><h3>Ear training</h3><span class="yr">2025</span></div>
         <p>Web app that trains musicians' ears with interactive pitch and chord recognition exercises.</p>
       </a>
-      <a class="card glass" href="https://www.youtube.com/watch?v=P3YZqTRIS44">
+      <a class="card glass half" href="https://www.youtube.com/watch?v=P3YZqTRIS44">
         <div class="thumb contain"><img src="images/site/metropolis.jpg" alt=""></div>
         <div class="meta"><h3>Metropolis</h3><span class="yr">2024</span></div>
         <p>Growing up in Paris, I never knew where most metro station names came from. This app maps every station and tells the history behind its name.</p>
       </a>
-      <a class="card glass" href="https://im-frontend-ten.vercel.app">
-        <div class="thumb"><img src="images/site/aib.jpg" alt=""></div>
-        <div class="meta"><h3>AiB</h3></div>
-        <p>AI assistant that writes an investment memo from a company's website: market position, growth potential and risks.</p>
-      </a>
       <a class="card glass wide" href="https://elie484.wixsite.com/website-3/en">
-        <div class="thumb"><img src="https://i.ytimg.com/vi/82p4eZBIpV8/hqdefault.jpg" alt=""></div>
+        <div class="thumb"><img src="images/site/anemone-portal.jpg" alt=""></div>
         <div class="body">
           <div class="meta"><h3>Anemone</h3><span class="yr">2019 – 2023</span></div>
           <p>The startup I co-founded at 19 and ran as CEO: a mobile app for art students to post their work, network and find jobs, plus an alumni portal for schools.</p>
@@ -392,7 +431,7 @@
         <p>Extending the classic two-species predator-prey equations to N species and solving them.</p>
       </a>
       <a class="card glass" href="https://github.com/Harvard-CSE/Automatic_Differentiation">
-        <div class="thumb"><span class="type" aria-hidden="true">∂f / ∂x</span></div>
+        <div class="thumb contain"><img src="images/site/autodiff.jpg" alt="" loading="lazy"></div>
         <div class="meta"><h3>Automatic differentiation</h3><span class="yr">Harvard</span></div>
         <p>An automatic differentiation package built from scratch and packaged for deployment.</p>
       </a>
@@ -424,33 +463,11 @@
     <p class="inria glass"><b>INRIA, summer 2021.</b> Research assistant on the M3DISIM team, modeling lung deformation with finite element methods on CT scans of patients with idiopathic pulmonary fibrosis and COVID-19.</p>
   </section>
 
-  <section id="experience" aria-labelledby="experience-h">
+  <section id="recognition" aria-labelledby="recognition-h">
     <div class="head">
-      <h2 id="experience-h">Experience</h2>
-      <p>Work, school and recognition.</p>
+      <h2 id="recognition-h">Awards and teaching</h2>
     </div>
     <div class="record">
-      <div>
-        <div class="panel glass">
-          <h3>Work</h3>
-          <div class="line">
-            <span><b>Palantir</b> <span class="what">Deployment Strategist</span></span>
-            <span class="when">Sep 2024 – today</span>
-            <p>I build and deploy Palantir software for large enterprises, working directly with their leadership. My work spans land banking for homebuilding, from finding land to final takedowns, demand forecasting, inventory and pricing for retail, and supply chain and finance. I currently lead a 10-person team.</p>
-          </div>
-          <div class="line">
-            <span><b>Anemone</b> <span class="what">CEO &amp; Co-founder</span></span>
-            <span class="when">2019 – 2023</span>
-            <p>Built a professional network for art students with 30+ partner schools in Paris, 20+ student unions and 40 campus ambassadors. Incubated at Harvard Innovation Labs.</p>
-          </div>
-        </div>
-        <div class="panel glass">
-          <h3>Education</h3>
-          <div class="line"><span><b>Harvard University</b> <span class="what">MEng, Computational Science and Engineering</span></span><span class="when">2022 – 2024</span></div>
-          <div class="line"><span><b>University of Oxford</b> <span class="what">Visiting student, Engineering</span></span><span class="when">Fall 2021</span></div>
-          <div class="line"><span><b>École Polytechnique</b> <span class="what">BSc, Mathematics and Physics, minor in Biology</span></span><span class="when">2019 – 2022</span></div>
-        </div>
-      </div>
       <div>
         <div class="panel glass">
           <h3>Awards</h3>
@@ -465,6 +482,8 @@
           <div class="line"><span><b>Outstanding student award</b> <span class="what">École Polytechnique</span></span><span class="when">2020 – 2022</span></div>
           <div class="line"><span><b>Elected student representative</b> <span class="what">École Polytechnique Board of Directors</span></span><span class="when">2021</span></div>
         </div>
+      </div>
+      <div>
         <div class="panel glass">
           <h3>Teaching</h3>
           <div class="line"><span><b>Rise of the Machines? Understanding and Using Generative AI</b> <span class="what">Harvard, Gen Ed 1188</span></span><span class="when">Spring 2024</span></div>
@@ -479,7 +498,7 @@
       <h2 id="contact-h">Let's talk</h2>
       <p>About AI products, a project you're building, music, or a game of chess.</p>
       <div class="ctas">
-        <a class="pill solid" href="mailto:elieattias@g.harvard.edu">elieattias@g.harvard.edu</a>
+        <a class="pill solid" href="mailto:elie@attias.eu">elie@attias.eu</a>
         <a class="pill clear glass" href="https://www.linkedin.com/in/elie-attias-627ba81b2">LinkedIn</a>
         <a class="pill clear glass" href="https://github.com/elieattias1">GitHub</a>
       </div>
