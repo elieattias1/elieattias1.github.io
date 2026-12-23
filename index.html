@@ -120,19 +120,21 @@
   .pill.clear:hover { background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,255,255,.45)); }
 
   /* Hero */
-  .hero { padding: 64px 0 48px; text-align: center; }
+  .hero { padding: 56px 0 40px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: center; text-align: left; }
   .hero h1 {
-    font-size: clamp(52px, 9vw, 112px); line-height: .95; letter-spacing: -0.045em; font-weight: 800;
-    margin: 0 0 24px;
+    font-size: clamp(44px, 6.4vw, 80px); line-height: .95; letter-spacing: -0.045em; font-weight: 800;
+    margin: 0 0 16px;
     background: linear-gradient(180deg, #101935 30%, #3B4A86);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero .avatar { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; margin: 0 auto 28px; box-shadow: 0 0 0 6px rgba(255,255,255,.7), 0 24px 60px -18px rgba(36,52,140,.45); }
-  .hero .lede { font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--muted); max-width: 52ch; margin: 0 auto 32px; }
+  .hero .avatar { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; margin: 0; box-shadow: 0 0 0 6px rgba(255,255,255,.7), 0 24px 60px -18px rgba(36,52,140,.45); }
+  .hero .lede { font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--muted); max-width: 60ch; margin: 0 0 24px; }
   .socials { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
   .socials .pill { font-size: 14px; padding: 8px 14px; }
   .hero .lede b { color: var(--ink); font-weight: 600; }
   .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .hero .ctas { justify-content: flex-start; align-items: center; }
+  .hero .ctas .pill:not(.solid) { padding: 10px 16px; }
 
 
   /* Experience and education at a glance */
@@ -262,13 +264,16 @@
     .intro .links { grid-column: 1 / -1; justify-content: flex-start; }
     .feature, .research { padding: 32px; }
   }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; }
+  }
   @media (max-width: 620px) {
     .wrap { padding: 0 16px; }
     .nav ul a { padding: 8px 10px; font-size: 14px; }
     .nav ul li:nth-child(2), .nav ul li:nth-child(3) { display: none; }
     .nav .brand { white-space: nowrap; }
-    .hero { padding-top: 40px; }
-    .hero .avatar { width: 128px; height: 128px; }
+    .hero { padding-top: 32px; }
+    .hero .avatar { width: 120px; height: 120px; }
     .grid, .grid.six { grid-template-columns: 1fr; }
     .intro { grid-template-columns: 1fr; text-align: left; padding: 24px; }
     .feature, .research, .panel, .music { padding: 24px; }
@@ -315,17 +320,17 @@
   </nav>
 
   <header class="hero" id="top">
-    <img class="avatar" src="images/site/profile.jpg" alt="Portrait of Elie Attias" width="168" height="168">
+    <img class="avatar" src="images/site/profile.jpg" alt="Portrait of Elie Attias" width="220" height="220">
+    <div class="hero-text">
     <h1>Elie Attias</h1>
     <p class="lede">I grew up in Paris and studied in Paris, Cambridge (MA) and at Oxford University. Now I work at Palantir Technologies in New York. Outside work I play chess, make music and build the products below, mostly on evenings and weekends.</p>
     <div class="ctas">
       <a class="pill solid" href="#built">See what I've built</a>
       <a class="pill clear glass" href="mailto:elie@attias.eu"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
-    </div>
-    <div class="socials">
       <a class="pill clear glass" href="https://www.linkedin.com/in/elie-attias-627ba81b2"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
       <a class="pill clear glass" href="https://github.com/elieattias1"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
       <a class="pill clear glass" href="#music"><svg class="ic" aria-hidden="true"><use href="#i-spotify"/></svg>Music</a>
+    </div>
     </div>
   </header>
 
