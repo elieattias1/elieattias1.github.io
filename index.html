@@ -6,7 +6,7 @@
 <title>Elie Attias</title>
 <meta name="description" content="Elie Attias builds software in New York: Deployment Strategist at Palantir, co-founder of Anemone, and maker of AI products like Parlons, ReelAI and Scoop AI.">
 <meta property="og:title" content="Elie Attias">
-<meta property="og:description" content="Deployment Strategist at Palantir in New York. I build AI products on the side.">
+<meta property="og:description" content="Grew up in Paris, studied in Paris, Cambridge (MA) and Oxford, now at Palantir in New York. I build AI products on the side.">
 <meta property="og:image" content="https://elieattias1.github.io/images/site/profile.jpg">
 <meta name="theme-color" content="#E9EEFF">
 <link rel="icon" href="images/favicon.ico">
@@ -120,14 +120,17 @@
   .pill.clear:hover { background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,255,255,.45)); }
 
   /* Hero */
-  .hero { padding: 88px 0 48px; text-align: center; }
+  .hero { padding: 64px 0 48px; text-align: center; }
   .hero h1 {
     font-size: clamp(52px, 9vw, 112px); line-height: .95; letter-spacing: -0.045em; font-weight: 800;
     margin: 0 0 24px;
     background: linear-gradient(180deg, #101935 30%, #3B4A86);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero .lede { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; color: var(--muted); max-width: 40ch; margin: 0 auto 32px; }
+  .hero .avatar { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; margin: 0 auto 28px; box-shadow: 0 0 0 6px rgba(255,255,255,.7), 0 24px 60px -18px rgba(36,52,140,.45); }
+  .hero .lede { font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--muted); max-width: 52ch; margin: 0 auto 32px; }
+  .socials { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .socials .pill { font-size: 14px; padding: 8px 14px; }
   .hero .lede b { color: var(--ink); font-weight: 600; }
   .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
@@ -262,8 +265,10 @@
   @media (max-width: 620px) {
     .wrap { padding: 0 16px; }
     .nav ul a { padding: 8px 10px; font-size: 14px; }
-    .nav ul li:nth-child(2) { display: none; }
-    .hero { padding-top: 64px; }
+    .nav ul li:nth-child(2), .nav ul li:nth-child(3) { display: none; }
+    .nav .brand { white-space: nowrap; }
+    .hero { padding-top: 40px; }
+    .hero .avatar { width: 128px; height: 128px; }
     .grid, .grid.six { grid-template-columns: 1fr; }
     .intro { grid-template-columns: 1fr; text-align: left; padding: 24px; }
     .feature, .research, .panel, .music { padding: 24px; }
@@ -310,11 +315,17 @@
   </nav>
 
   <header class="hero" id="top">
+    <img class="avatar" src="images/site/profile.jpg" alt="Portrait of Elie Attias" width="168" height="168">
     <h1>Elie Attias</h1>
-    <p class="lede"><b>I build software for large companies at Palantir</b>, and AI products of my own in New York.</p>
+    <p class="lede">I grew up in Paris and studied in Paris, Cambridge (MA) and Oxford. Now I work at Palantir in New York. Outside work I play chess, make music and build the products below, mostly on evenings and weekends.</p>
     <div class="ctas">
       <a class="pill solid" href="#built">See what I've built</a>
       <a class="pill clear glass" href="mailto:elie@attias.eu"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
+    </div>
+    <div class="socials">
+      <a class="pill clear glass" href="https://www.linkedin.com/in/elie-attias-627ba81b2"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a class="pill clear glass" href="https://github.com/elieattias1"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      <a class="pill clear glass" href="#music"><svg class="ic" aria-hidden="true"><use href="#i-spotify"/></svg>Music</a>
     </div>
   </header>
 
@@ -356,15 +367,6 @@
     </div>
   </div>
 
-  <div class="intro glass">
-    <img src="images/site/profile.jpg" alt="Portrait of Elie Attias" width="84" height="84">
-    <p>I grew up in Paris and now live in New York. Outside work I play chess, make music and build the products below, mostly on evenings and weekends.</p>
-    <div class="links">
-      <a class="pill clear glass" href="https://www.linkedin.com/in/elie-attias-627ba81b2"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-      <a class="pill clear glass" href="https://github.com/elieattias1"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-      <a class="pill clear glass" href="https://soundcloud.com/user-731668382-859088378"><svg class="ic" aria-hidden="true"><use href="#i-soundcloud"/></svg>SoundCloud</a>
-    </div>
-  </div>
 
   <section id="built" aria-labelledby="built-h">
     <div class="head">
