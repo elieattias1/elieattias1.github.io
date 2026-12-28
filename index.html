@@ -7,14 +7,14 @@
 <meta name="description" content="Elie Attias builds software in New York: Deployment Strategist at Palantir, co-founder of Anemone, and maker of AI products like Parlons, ReelAI and Scoop AI.">
 <meta property="og:title" content="Elie Attias">
 <meta property="og:description" content="Grew up in Paris, studied in France, England and the US, now at Palantir Technologies in New York. I build AI products on the side.">
-<meta name="theme-color" content="#E9EEFF">
+<meta name="theme-color" content="#F3F5F9">
 <link rel="icon" href="images/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --base: #E9EEFF;
+    --base: #EEF1F6;
     --ink: #101935;
     --muted: #46506A;
     --blue: #3D5BFF;
@@ -48,12 +48,12 @@
 
   /* Background: soft color fields the glass refracts */
   .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background:
-      radial-gradient(1200px 800px at 85% -10%, #DCE4FF 0%, transparent 60%), var(--base); }
-  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .85; will-change: transform; }
-  .b1 { width: 46vw; height: 46vw; left: -10vw; top: -8vw; background: var(--sky); animation: drift1 38s ease-in-out infinite alternate; }
-  .b2 { width: 40vw; height: 40vw; right: -8vw; top: 12vh; background: var(--lilac); animation: drift2 44s ease-in-out infinite alternate; }
-  .b3 { width: 38vw; height: 38vw; left: 22vw; top: 55vh; background: var(--mint); opacity: .7; animation: drift3 50s ease-in-out infinite alternate; }
-  .b4 { width: 30vw; height: 30vw; right: 6vw; bottom: -10vw; background: var(--rose); opacity: .7; animation: drift1 46s ease-in-out infinite alternate-reverse; }
+      linear-gradient(180deg, #F3F5F9 0%, #E9EDF4 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); will-change: transform; }
+  .b1 { width: 52vw; height: 52vw; left: -14vw; top: -18vw; background: #C9D6EE; opacity: .75; animation: drift1 44s ease-in-out infinite alternate; }
+  .b2 { width: 40vw; height: 40vw; right: -10vw; top: 18vh; background: #D3DBEA; opacity: .8; animation: drift2 52s ease-in-out infinite alternate; }
+  .b3 { width: 36vw; height: 36vw; left: 28vw; top: 62vh; background: #C4D1EA; opacity: .55; animation: drift3 58s ease-in-out infinite alternate; }
+  .b4 { width: 26vw; height: 26vw; right: 10vw; bottom: -8vw; background: #DCE2EC; opacity: .7; animation: drift1 50s ease-in-out infinite alternate-reverse; }
   @keyframes drift1 { to { transform: translate(14vw, 10vh) scale(1.1); } }
   @keyframes drift2 { to { transform: translate(-12vw, 18vh) scale(.9); } }
   @keyframes drift3 { to { transform: translate(10vw, -16vh) scale(1.15); } }
