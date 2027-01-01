@@ -366,6 +366,9 @@
   .tl-pop .role { margin: 8px 0 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
   .tl-pop ul { margin: 6px 0 0; padding: 0 0 0 18px; }
   .tl-pop li { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 3px 0; }
+  .tl-label small.loc, .tl-pop .where { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--muted); }
+  .pin { width: 9px; height: 12px; flex: none; color: #4662D6; opacity: .8; }
+  .tl-pop .where { margin: 2px 0 0; }
   .tl-pop li::marker { color: #4662D6; }
   @media (prefers-reduced-motion: reduce) { .tl-pop, .tl-bar { transition: none; } .tl-pop { transform: none; } }
   @media (max-width: 760px) {
@@ -393,19 +396,19 @@
     const y = (yr, m) => yr + (m - 1) / 12;
     const groups = [
       ["Experience", [
-        { name: "Palantir Technologies", role: "Deployment Lead, New York", logo: "palantir", from: y(2024,9), to: NOW, when: "Sep 2024 – today", kind: "work", live: true,
+        { name: "Palantir Technologies", loc: "New York, NY", role: "Deployment Lead", logo: "palantir", from: y(2024,9), to: NOW, when: "Sep 2024 – today", kind: "work", live: true,
           keys: ["Deploy Palantir Foundry for enterprise clients", "Construction, land banking, supply chain, finance, consumer brands, retail and beverages"] },
-        { name: "Pehlevan Lab, Harvard", role: "Graduate Research Assistant", logo: "seas", from: y(2023,5), to: y(2024,5), when: "May 2023 – May 2024", bar: "2023 – 24", kind: "work",
+        { name: "Pehlevan Lab, Harvard", loc: "Cambridge, MA", role: "Graduate Research Assistant", logo: "seas", from: y(2023,5), to: y(2024,5), when: "May 2023 – May 2024", bar: "2023 – 24", kind: "work",
           keys: ["Made image classifiers robust to adversarial attacks using pixel-based similarity", "Published at CCN 2024 and Asilomar 2025 (IEEE)", "Master’s thesis with Cengiz Pehlevan and Dina Obeid"] },
-        { name: "Anemone", role: "CEO & Co-founder, Paris", logo: "anemone", from: y(2020,1), to: y(2023,12), when: "2020 – 2023", kind: "work",
+        { name: "Anemone", loc: "Paris, France", role: "CEO & Co-founder", logo: "anemone", from: y(2020,1), to: y(2023,12), when: "2020 – 2023", kind: "work",
           keys: ["Founded at 19: a professional network for art students", "1,000+ users and 30+ partner schools", "€30k Bpifrance grant; incubated at Harvard Innovation Labs"] },
       ]],
       ["Education", [
-        { name: "Harvard University", role: "MEng, Computational Science", logo: "harvard", from: y(2022,9), to: y(2024,5), when: "2022 – 2024", kind: "edu",
+        { name: "Harvard University", loc: "Cambridge, MA", role: "MEng, Computational Science", logo: "harvard", from: y(2022,9), to: y(2024,5), when: "2022 – 2024", kind: "edu",
           keys: ["MEng, Computational Science and Engineering", "Arthur Sachs Fellow", "Thesis on adversarial robustness at the Pehlevan Lab"] },
-        { name: "Oxford University", role: "Visiting student, Engineering", logo: "oxford", from: y(2021,9), to: y(2021,12), when: "Fall 2021", kind: "edu",
+        { name: "Oxford University", loc: "Oxford, UK", role: "Visiting student, Engineering", logo: "oxford", from: y(2021,9), to: y(2021,12), when: "Fall 2021", kind: "edu",
           keys: ["Visiting student in Engineering, Fall 2021"] },
-        { name: "École Polytechnique", role: "BSc, Mathematics and Physics", logo: "polytechnique", from: y(2019,9), to: y(2022,6), when: "2019 – 2022", kind: "edu",
+        { name: "École Polytechnique", loc: "Palaiseau, France", role: "BSc, Mathematics and Physics", logo: "polytechnique", from: y(2019,9), to: y(2022,6), when: "2019 – 2022", kind: "edu",
           keys: ["BSc, Mathematics and Physics, minor in Biology", "Outstanding student award three years running", "Elected student representative on the Board of Directors"] },
       ]],
     ];
@@ -421,7 +424,7 @@
         const w = pct(it.to) - pct(it.from), short = w < 8;
         rows.push(it);
         html += `<div class="tl-row" data-i="${rows.length - 1}" tabindex="0">
-          <div class="tl-label"><img src="images/logos/${it.logo}.png" alt=""><span><b>${it.name}</b><small>${it.role}<i class="d"> · ${it.when}</i></small></span></div>
+          <div class="tl-label"><img src="images/logos/${it.logo}.png" alt=""><span><b>${it.name}</b><small>${it.role}<i class="d"> · ${it.when}</i></small><small class="loc"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.2A2.2 2.2 0 1 1 6 3.8a2.2 2.2 0 0 1 0 4.4z" fill="currentColor"/></svg>${it.loc}</small></span></div>
           <div class="tl-track">${lines}<span class="tl-bar ${it.kind}${short ? " short" : ""}${it.live ? " live" : ""}" style="left:${pct(it.from)}%;width:${w}%">${short ? `<em>${it.when}</em>` : (it.bar || it.when)}</span></div>
         </div>`;
       }
@@ -432,7 +435,7 @@
       clearTimeout(hideT);
       const it = rows[i];
       root.querySelectorAll(".tl-row").forEach(r => r.classList.toggle("on", +r.dataset.i === i));
-      pop.innerHTML = `<div class="h"><img src="images/logos/${it.logo}.png" alt=""><span><b>${it.name}</b><small>${it.when}</small></span></div><p class="role">${it.role}</p><ul>${it.keys.map(k => `<li>${k}</li>`).join("")}</ul>`;
+      pop.innerHTML = `<div class="h"><img src="images/logos/${it.logo}.png" alt=""><span><b>${it.name}</b><small>${it.when}</small></span></div><p class="role">${it.role}</p><p class="where"><svg class="pin" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.2A2.2 2.2 0 1 1 6 3.8a2.2 2.2 0 0 1 0 4.4z" fill="currentColor"/></svg>${it.loc}</p><ul>${it.keys.map(k => `<li>${k}</li>`).join("")}</ul>`;
       const bx = box.getBoundingClientRect(), r = bar.getBoundingClientRect();
       const w = pop.offsetWidth, h = pop.offsetHeight, pad = 12;
       let left = r.left - bx.left + r.width / 2 - w / 2;
