@@ -355,10 +355,19 @@
   .tl-row.on .tl-bar { transform: translateY(-50%) scale(1.03); box-shadow: 0 0 0 3px rgba(70,98,214,.25), 0 8px 20px -8px rgba(42,63,143,.6); }
   .tl-row.on .tl-label b { color: #2A3F8F; }
   .tl-row { display: contents; }
-  .tl-detail { margin-top: 20px; padding: 18px 22px; border-radius: 16px; background: rgba(255,255,255,.55); min-height: 86px; }
-  .tl-detail b { font-size: 16px; }
-  .tl-detail .when { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
-  .tl-detail p { margin: 6px 0 0; font-size: 15px; color: var(--muted); max-width: 80ch; }
+  .tl { position: relative; }
+  .tl-pop { position: absolute; z-index: 5; width: 340px; padding: 16px 18px 14px; border-radius: 18px; background: rgba(255,255,255,.92); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 24px 50px -18px rgba(36,52,140,.45), 0 2px 8px rgba(16,25,53,.06); pointer-events: none; opacity: 0; transform: translateY(6px) scale(.96); transform-origin: var(--ox, 50%) 100%; transition: opacity .18s ease, transform .22s cubic-bezier(.2,.9,.3,1.3); }
+  .tl-pop.show { opacity: 1; transform: none; }
+  .tl-pop.below { transform-origin: var(--ox, 50%) 0; }
+  .tl-pop .h { display: flex; align-items: center; gap: 10px; }
+  .tl-pop .h img { width: 28px; height: 28px; object-fit: contain; }
+  .tl-pop b { font-size: 15.5px; letter-spacing: -0.01em; display: block; line-height: 1.2; }
+  .tl-pop small { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .tl-pop .role { margin: 8px 0 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .tl-pop ul { margin: 6px 0 0; padding: 0 0 0 18px; }
+  .tl-pop li { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 3px 0; }
+  .tl-pop li::marker { color: #4662D6; }
+  @media (prefers-reduced-motion: reduce) { .tl-pop, .tl-bar { transition: none; } .tl-pop { transform: none; } }
   @media (max-width: 760px) {
     .tl { padding: 20px 16px; }
     .tl-grid { grid-template-columns: minmax(0,1fr); }
@@ -370,12 +379,12 @@
     .tl-label small .d { display: inline; }
     .tl-axis span b { display: none; }
     .tl-axis span::before { content: "'"; }
-    .tl-detail .when { display: block; margin: 2px 0 0; }
+    .tl-pop { width: auto; left: 12px !important; right: 12px; }
   }
   </style>
   <div class="tl glass" aria-label="Experience and education timeline">
     <div class="tl-grid" id="tl"></div>
-    <div class="tl-detail" id="tl-detail" aria-live="polite"></div>
+    <div class="tl-pop" id="tl-pop" role="tooltip"></div>
   </div>
   <script>
   (() => {
@@ -385,23 +394,23 @@
     const groups = [
       ["Experience", [
         { name: "Palantir Technologies", role: "Deployment Lead, New York", logo: "palantir", from: y(2024,9), to: NOW, when: "Sep 2024 – today", kind: "work", live: true,
-          text: "I deploy Palantir Foundry across construction, land banking, supply chain, finance, consumer brands, retail and beverages industries." },
+          keys: ["Deploy Palantir Foundry for enterprise clients", "Construction, land banking, supply chain, finance, consumer brands, retail and beverages"] },
         { name: "Pehlevan Lab, Harvard", role: "Graduate Research Assistant", logo: "seas", from: y(2023,5), to: y(2024,5), when: "May 2023 – May 2024", bar: "2023 – 24", kind: "work",
-          text: "Research on making image classifiers robust to adversarial attacks using pixel-based similarity. Published at CCN 2024 and Asilomar 2025 (IEEE)." },
+          keys: ["Made image classifiers robust to adversarial attacks using pixel-based similarity", "Published at CCN 2024 and Asilomar 2025 (IEEE)", "Master’s thesis with Cengiz Pehlevan and Dina Obeid"] },
         { name: "Anemone", role: "CEO & Co-founder, Paris", logo: "anemone", from: y(2020,1), to: y(2023,12), when: "2020 – 2023", kind: "work",
-          text: "Founded at 19: a professional network for art students with 30+ partner schools, 1,000+ users and a €30k Bpifrance grant. Incubated at Harvard Innovation Labs." },
+          keys: ["Founded at 19: a professional network for art students", "1,000+ users and 30+ partner schools", "€30k Bpifrance grant; incubated at Harvard Innovation Labs"] },
       ]],
       ["Education", [
         { name: "Harvard University", role: "MEng, Computational Science", logo: "harvard", from: y(2022,9), to: y(2024,5), when: "2022 – 2024", kind: "edu",
-          text: "Arthur Sachs Fellow. Thesis on adversarial robustness at the Pehlevan Lab." },
+          keys: ["MEng, Computational Science and Engineering", "Arthur Sachs Fellow", "Thesis on adversarial robustness at the Pehlevan Lab"] },
         { name: "Oxford University", role: "Visiting student, Engineering", logo: "oxford", from: y(2021,9), to: y(2021,12), when: "Fall 2021", kind: "edu",
-          text: "Visiting student in Engineering." },
+          keys: ["Visiting student in Engineering, Fall 2021"] },
         { name: "École Polytechnique", role: "BSc, Mathematics and Physics", logo: "polytechnique", from: y(2019,9), to: y(2022,6), when: "2019 – 2022", kind: "edu",
-          text: "Minor in Biology. Outstanding student award three years running; elected student representative on the Board of Directors." },
+          keys: ["BSc, Mathematics and Physics, minor in Biology", "Outstanding student award three years running", "Elected student representative on the Board of Directors"] },
       ]],
     ];
     const pct = v => ((v - START) / (END - START)) * 100;
-    const root = document.getElementById("tl"), detail = document.getElementById("tl-detail");
+    const root = document.getElementById("tl"), pop = document.getElementById("tl-pop"), box = root.closest(".tl");
     let years = "";
     for (let yr = START; yr <= END; yr++) years += `<span style="left:${pct(yr)}%"><b>${String(yr).slice(0,2)}</b>${String(yr).slice(2)}</span>`;
     const lines = Array.from({ length: END - START + 1 }, (_, i) => `<i class="tl-line" style="left:${pct(START + i)}%"></i>`).join("");
@@ -418,17 +427,35 @@
       }
     }
     root.innerHTML = html;
-    const show = i => {
+    let hideT;
+    const show = (i, bar) => {
+      clearTimeout(hideT);
       const it = rows[i];
       root.querySelectorAll(".tl-row").forEach(r => r.classList.toggle("on", +r.dataset.i === i));
-      detail.innerHTML = `<b>${it.name}</b><span class="when">${it.when}</span><p>${it.role}. ${it.text}</p>`;
+      pop.innerHTML = `<div class="h"><img src="images/logos/${it.logo}.png" alt=""><span><b>${it.name}</b><small>${it.when}</small></span></div><p class="role">${it.role}</p><ul>${it.keys.map(k => `<li>${k}</li>`).join("")}</ul>`;
+      const bx = box.getBoundingClientRect(), r = bar.getBoundingClientRect();
+      const w = pop.offsetWidth, h = pop.offsetHeight, pad = 12;
+      let left = r.left - bx.left + r.width / 2 - w / 2;
+      left = Math.max(pad, Math.min(left, bx.width - w - pad));
+      const above = r.top - bx.top - h - 12 > 0;
+      const top = above ? r.top - bx.top - h - 12 : r.bottom - bx.top + 12;
+      pop.style.left = left + "px"; pop.style.top = top + "px";
+      pop.style.setProperty("--ox", (r.left - bx.left + r.width / 2 - left) + "px");
+      pop.classList.toggle("below", !above);
+      pop.classList.add("show");
     };
+    const hide = () => { hideT = setTimeout(() => { pop.classList.remove("show"); root.querySelectorAll(".tl-row.on").forEach(r => r.classList.remove("on")); }, 80); };
     root.querySelectorAll(".tl-row").forEach(r => {
-      const i = +r.dataset.i;
-      r.querySelectorAll(".tl-label, .tl-bar").forEach(el => { el.addEventListener("mouseenter", () => show(i)); el.addEventListener("click", () => show(i)); });
-      r.addEventListener("focus", () => show(i));
+      const i = +r.dataset.i, bar = r.querySelector(".tl-bar");
+      r.querySelectorAll(".tl-label, .tl-bar").forEach(el => {
+        el.addEventListener("mouseenter", () => show(i, bar));
+        el.addEventListener("mouseleave", hide);
+        el.addEventListener("click", e => { e.stopPropagation(); show(i, bar); });
+      });
+      r.addEventListener("focus", () => show(i, bar));
+      r.addEventListener("blur", hide);
     });
-    show(0);
+    document.addEventListener("click", hide);
   })();
   </script>
 
